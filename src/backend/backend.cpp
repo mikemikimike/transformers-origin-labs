@@ -2483,8 +2483,9 @@ bool is_avx2_available() {
 bool is_avx512_available() {
 #if defined(__aarch64__) || defined(__arm__)
     return false;
-#elif !defined(QUANT_AVX512)
-    // Same binary-vs-CPU skew guard as AVX2 above.
+#elif !defined(QUANT_AVX2) || !defined(QUANT_AVX512)
+    // The AVX-512 backend uses AVX2 kernels as its fallback, so both code
+    // paths must be compiled before this backend can be selected.
     return false;
 #else
     int cpu_info[4] = {0};

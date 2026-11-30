@@ -304,6 +304,10 @@ int main() {
     std::printf("[T6] probe_hardware agrees with is_*_available()\n");
     {
         auto hw = quant::backend::probe_hardware();
+#if defined(QUANT_AVX512) && !defined(QUANT_AVX2)
+        PROOF_CHECK(!quant::backend::is_avx512_available(),
+                    "AVX-512 unavailable when its required AVX2 backend is not built");
+#endif
         PROOF_CHECK(hw.has_hip == quant::backend::is_hip_available(), "has_hip == is_hip_available()");
         PROOF_CHECK(hw.has_hexagon == quant::backend::is_hexagon_available(), "has_hexagon == is_hexagon_available()");
         PROOF_CHECK(hw.has_zdnn == quant::backend::is_zdnn_available(), "has_zdnn == is_zdnn_available()");
